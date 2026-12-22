@@ -1,0 +1,10 @@
+{
+	"id": "pdfnote",
+	"name": "pdfNote",
+	"version": "1.0.0",
+	"minAppVersion": "1.5.0",
+	"description": "Highlight text and add notes inside the native PDF viewer with background Web Worker incremental writes and no reloads.",
+	"author": "No-thanks-237",
+	"authorUrl": "https://github.com/No-thanks-237",
+	"isDesktopOnly": true
+}

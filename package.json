@@ -1,0 +1,28 @@
+{
+  "name": "pdfnote",
+  "version": "1.0.0",
+  "description": "Highlight text and add notes inside the native PDF viewer with background Web Worker incremental writes and no reloads.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/No-thanks-237/pdfNote.git"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "pdf",
+    "highlight",
+    "annotation"
+  ],
+  "author": "No-thanks-237",
+  "license": "MIT",
+  "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

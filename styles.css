@@ -1,0 +1,206 @@
+/* Instant optimistic highlight overlay layer inside div.page.
+   IMPORTANT: put mix-blend-mode on the layer itself (not only the child rects)
+   so it blends directly against the PDF canvas instead of isolating inside a
+   transparent z-index stacking context! */
+.pdfnote-hl-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	mix-blend-mode: multiply;
+}
+
+.pdfnote-hl-rect {
+	position: absolute;
+	border-radius: 1px;
+	pointer-events: none;
+}
+
+/* Compact native-style selection & highlight popup */
+.pdfnote-popup {
+	position: fixed;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 4px 6px;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 12px;
+	box-shadow: var(--shadow-s);
+	z-index: var(--layer-menu);
+	backdrop-filter: blur(18px) saturate(140%);
+	-webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.pdfnote-popup:has(.pdfnote-note-input) {
+	padding: 8px;
+	gap: 6px;
+	border-radius: 14px;
+}
+
+.pdfnote-popup-row {
+	display: flex;
+	align-items: center;
+	gap: var(--size-2-1);
+}
+
+.pdfnote-popup-note {
+	max-width: 260px;
+	padding: var(--size-2-1) var(--size-2-2);
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	border-bottom: 1px solid var(--background-modifier-border);
+	margin-bottom: 2px;
+}
+
+.pdfnote-note-input {
+	width: 260px;
+	min-height: 72px;
+	padding: 8px 10px;
+	line-height: 1.45;
+	resize: vertical;
+	font-size: var(--font-ui-small);
+	border-radius: 6px;
+	box-shadow: none;
+}
+
+.pdfnote-note-input:focus,
+.pdfnote-note-input:focus-visible {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 1px var(--interactive-accent);
+	outline: none;
+}
+
+.pdfnote-color-dot {
+	display: block;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 1px solid var(--background-modifier-border-hover);
+}
+
+.pdfnote-default-star svg {
+	fill: currentColor;
+}
+
+/* Ultra-subtle saving pulse dot inside the PDF toolbar (hidden when idle) */
+.pdfnote-saving-dot {
+	display: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+	margin: 0 4px;
+	flex-shrink: 0;
+	align-self: center;
+	animation: pdfnote-pulse 1s ease-in-out infinite;
+}
+
+.pdfnote-saving-dot.is-saving {
+	display: inline-block;
+}
+
+@keyframes pdfnote-pulse {
+	0%, 100% { opacity: 0.35; transform: scale(0.85); }
+	50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Snapshot curtain used ONLY when deleting a pre-existing baked highlight */
+.pdfnote-curtain {
+	position: fixed;
+	inset: 0;
+	z-index: var(--layer-popover);
+	pointer-events: none;
+}
+
+.pdfnote-curtain canvas {
+	position: fixed;
+}
+
+.pdfnote-curtain.is-fading,
+.pdfnote-curtain canvas.is-fading {
+	opacity: 0;
+	transition: opacity 120ms ease-out;
+}
+
+/* Highlights list modal */
+.pdfnote-list-toolbar {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--size-4-2);
+	padding-bottom: var(--size-4-2);
+}
+
+.pdfnote-list {
+	max-height: 60vh;
+	overflow-y: auto;
+}
+
+.pdfnote-list-empty {
+	padding: var(--size-4-6) var(--size-4-2);
+	text-align: center;
+	color: var(--text-muted);
+}
+
+.pdfnote-list-row {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--size-4-2);
+	padding: var(--size-4-2);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+.pdfnote-list-row:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.pdfnote-list-row .pdfnote-color-dot {
+	flex-shrink: 0;
+	margin-top: 4px;
+}
+
+.pdfnote-list-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.pdfnote-list-quote {
+	overflow-wrap: break-word;
+	user-select: text;
+}
+
+.pdfnote-list-note {
+	margin-top: var(--size-2-1);
+	padding-left: var(--size-4-2);
+	border-left: 2px solid var(--interactive-accent);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	user-select: text;
+}
+
+.pdfnote-list-page {
+	flex-shrink: 0;
+	color: var(--text-faint);
+	font-size: var(--font-ui-small);
+}
+
+.pdfnote-list-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+.pdfnote-list-copy,
+.pdfnote-list-delete {
+	flex-shrink: 0;
+}
+
+.pdfnote-list-delete:hover {
+	color: var(--text-error);
+}
